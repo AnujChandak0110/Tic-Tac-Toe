@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-color: #0f2027;
+  --text-color: #ffffff;
+  --cell-bg: rgba(255, 255, 255, 0.08);
+  --cell-hover: rgba(255, 255, 255, 0.15);
+  --status-color: #00ffc8;
+  --winning-color: #00ffc8;
+  --button-bg: #00ffc8;
+  --button-text: #1a1a1a;
+}
+
+body.light {
+  --bg-color: #f0f0f0;
+  --text-color: #111111;
+  --cell-bg: rgba(0, 0, 0, 0.05);
+  --cell-hover: rgba(0, 0, 0, 0.1);
+  --status-color: #0077ff;
+  --winning-color: #0077ff;
+  --button-bg: #0077ff;
+  --button-text: #ffffff;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+  color: inherit;
+}
+
+.status {
+  margin-bottom: 20px;
+  font-size: 1.2em;
+  font-weight: 500;
+  color: var(--status-color);
+  min-height: 24px;
+  transition: all 0.3s ease-in-out;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: var(--cell-bg);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  font-size: 2.5em;
+  font-weight: bold;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cell:hover {
+  background: var(--cell-hover);
+}
+
+.cell.winning {
+  background: var(--winning-color);
+  color: #1a1a1a;
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px var(--winning-color); }
+  100% { box-shadow: 0 0 20px var(--winning-color); }
+}
+
+#reset, #themeToggle {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin: 5px;
+}
+
+#reset:hover, #themeToggle:hover {
+  background-color: #0653ab;    
+}
+
+body:not(.light) #reset:hover, 
+body:not(.light) #themeToggle:hover {
+  background-color: #00896b;
+}
